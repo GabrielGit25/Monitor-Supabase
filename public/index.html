@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supabase Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📊 Supabase Monitor</h1>
+    <div class="header-info">
+      <span id="lastUpdate">—</span>
+      <span class="badge" id="statusBadge">🟢 Online</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="projectsContainer" class="projects-grid"></div>
+
+    <div class="resource-card">
+      <h3>Buckets (Storage)</h3>
+      <div id="storageContent" class="resource-grid"></div>
+    </div>
+
+    <div class="resource-card">
+      <h3>Banco de Dados</h3>
+      <div id="dbStorageContent" class="resource-grid"></div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <h3>Comparativo entre projetos</h3>
+        <canvas id="compareChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Tabelas (Top 10)</h3>
+        <canvas id="tablesChart"></canvas>
+      </div>
+    </div>
+
+    <div class="growth-card">
+      <div class="tables-header">
+        <h3>📈 Crescimento das tabelas</h3>
+        <span id="growthInterval">últimos 60s</span>
+      </div>
+      <div id="growthContent" class="growth-grid"></div>
+    </div>
+
+    <div class="tables-section">
+      <div class="tables-header">
+        <h3>Todas as tabelas</h3>
+        <span id="tableCount"></span>
+      </div>
+      <div class="table-wrapper">
+        <table id="tablesTable">
+          <thead>
+            <tr>
+              <th data-sort="name">Nome</th>
+              <th data-sort="records">Registros</th>
+              <th data-sort="size">Tamanho</th>
+              <th data-sort="delta">Crescimento</th>
+              <th data-sort="project">Projeto</th>
+            </tr>
+          </thead>
+          <tbody id="tablesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
